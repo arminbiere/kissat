@@ -363,11 +363,21 @@ EOF
 
 if [ $debug = yes ]
 then
-  [ $check = yes ] && die "can not combine '-g' and '-c'"
-  [ $logging = yes ] && die "can not combine '-g' and '-l'"
-  [ $symbols = yes ] && die "can not combine '-g' and '-s'"
-  [ $metrics = yes ] && "can not combine '-g' and '--metrics'"
-  [ $statistics = yes ] && "can not combine '-g' and '--statistics'"
+  [ $check = yes ] && \
+    die "can not combine '-g' and '-c' " \
+        "(the former implies the latter)"
+  [ $logging = yes ] && \
+    die "can not combine '-g' and '-l' " \
+        "(the former implies the latter)"
+  [ $symbols = yes ] && \
+    die "can not combine '-g' and '-s' " \
+        "(the former implies the latter)"
+  [ $metrics = yes ] && \
+    die "can not combine '-g' and '--metrics' " \
+        "(the former implies the latter)"
+  [ $statistics = yes ] && \
+    die "can not combine '-g' and '--statistics' " \
+        "(the former implies the latter)"
 fi
 
 if [ $quiet = yes ]
@@ -379,14 +389,30 @@ fi
 
 if [ $extreme = yes ]
 then
-  [ $compact = yes ] && die "can not combine '--extreme' and '--compact'"
-  [ $embedded = yes ] && die "can not combine '--extreme' and '--embedded'"
-  [ $logging = yes ] && die "can not combine '--extreme' and '-l'"
-  [ $options = no ] && die "can not combine '--extreme' and '--no-options'"
-  [ $quiet = yes ] && die "can not combine '--extreme' and '--quiet'"
-  [ $ultimate = yes ] && die "can not combine '--extreme' and '--ultimate'"
-  [ $metrics = no ] && "can not combine '--extreme' and '--no-metrics'"
-  [ $statistics = no ] && "can not combine '--extreme' and '--no-statistics'"
+  [ $compact = yes ] && \
+    die "can not combine '--extreme' and '--compact' " \
+        "(the former implies the latter)"
+  [ $embedded = yes ] && \
+    die "can not combine '--extreme' and '--embedded' " \
+        "(the former implies the latter)"
+  [ $logging = yes ] && \
+    die "can not combine '--extreme' and '-l' " \
+        "(the former implies the latter)"
+  [ $options = no ] && \
+    die "can not combine '--extreme' and '--no-options' " \
+        "(the former implies the latter)"
+  [ $quiet = yes ] && \
+    die "can not combine '--extreme' and '--quiet' " \
+        "(the former implies the latter)"
+  [ $ultimate = yes ] && \
+    die "can not combine '--extreme' and '--ultimate' " \
+        "(the former implies the latter)"
+  [ $metrics = no ] && \
+    die "can not combine '--extreme' and '--no-metrics' " \
+        "(the former implies the latter)"
+  [ $statistics = no ] && \
+    die "can not combine '--extreme' and '--no-statistics' " \
+        "(the former implies the latter)"
   compact=yes
   options=no
   quiet=yes
@@ -394,14 +420,30 @@ fi
 
 if [ $ultimate = yes ]
 then
-  [ $compact = yes ] && die "can not combine '--ultimate' and '--compact'"
-  [ $embedded = yes ] && die "can not combine '--ultimate' and '--embedded'"
-  [ $logging = yes ] && die "can not combine '--ultimate' and '-l'"
-  [ $options = no ] && die "can not combine '--ultimate' and '--no-options'"
-  [ $proofs = no ] && die "can not combine '--ultimate' and '--no-proofs'"
-  [ $quiet = yes ] && die "can not combine '--ultimate' and '--quiet'"
-  [ $metrics = no ] && "can not combine '--ultimate' and '--no-metrics'"
-  [ $statistics = no ] && "can not combine '--ultimate' and '--no-statistics'"
+  [ $compact = yes ] && \
+    die "can not combine '--ultimate' and '--compact' " \
+        "(the former implies the latter)"
+  [ $embedded = yes ] && \
+    die "can not combine '--ultimate' and '--embedded' " \
+        "(the former implies the latter)"
+  [ $logging = yes ] && \
+    die "can not combine '--ultimate' and '-l' " \
+        "(the former implies the latter)"
+  [ $options = no ] && \
+    die "can not combine '--ultimate' and '--no-options' " \
+        "(the former implies the latter)"
+  [ $proofs = no ] && \
+    die "can not combine '--ultimate' and '--no-proofs' " \
+        "(the former implies the latter)"
+  [ $quiet = yes ] && \
+    die "can not combine '--ultimate' and '--quiet' " \
+        "(the former implies the latter)"
+  [ $metrics = no ] && \
+    die "can not combine '--ultimate' and '--no-metrics' " \
+        "(the former implies the latter)"
+  [ $statistics = no ] && \
+    die "can not combine '--ultimate' and '--no-statistics' " \
+        "(the former implies the latter)"
   compact=yes
   options=no
   proofs=no
@@ -489,9 +531,15 @@ then
   fi
 elif [ $embedded = yes ]
 then
-  [ $check = yes ] && die "can not combine '--embedded' and '-c'" 
-  [ $debug = yes ] && die "can not combine '--embedded' and '-g'" 
-  [ $logging = yes ] && die "can not combine '--embedded' and '-l'" 
+  [ $check = yes ] && \
+    die "can not combine '--embedded' and '-c'"   \
+        "(the latter implies the former)"
+  [ $debug = yes ] && \
+    die "can not combine '--embedded' and '-g'"   \
+        "(the latter implies the former)"
+  [ $logging = yes ] && \
+    die "can not combine '--embedded' and '-l'"   \
+        "(the former implies the latter)"
 elif [ $check = no -a $debug = no -a $logging = no ]
 then
   die "can not use '--no-embedded' without '-c', '-g', nor '-l'"
