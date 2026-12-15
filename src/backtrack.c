@@ -8,8 +8,6 @@
 #include "propsearch.h"
 #include "trail.h"
 
-#include "cover.h"
-
 static inline void unassign (kissat *solver, value *values, unsigned lit) {
   LOG ("unassign %s", LOGLIT (lit));
   assert (values[lit] > 0);
@@ -166,10 +164,11 @@ void kissat_backtrack_propagate_and_flush_trail (kissat *solver) {
   if (solver->level) {
     assert (solver->watching);
     kissat_backtrack_in_consistent_state (solver, 0);
+#ifndef NDEBUG
     clause *conflict =
+#endif
         solver->probing ? kissat_probing_propagate (solver, 0, true)
                         : kissat_search_propagate (solver);
-    COVER (conflict), (void) conflict;
     assert (!conflict);
   }
 

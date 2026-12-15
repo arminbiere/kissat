@@ -68,8 +68,9 @@ move_smallest_literal_to_front (kissat *solver, const value *const values,
   lits[start] = best;
   lits[pos] = a;
 
-  LOG ("new smallest literal %s at %u swapped with %s at %u", LOGLIT (best),
-       pos, LOGLIT (a), start);
+  LOG ("new %s watched literal %s from %u swapped with %s "
+       "(to maintain default watch invariant)",
+       start ? "second" : "first", LOGLIT (best), pos, LOGLIT (a));
 #ifndef LOGGING
   (void) solver;
 #endif
@@ -92,7 +93,36 @@ static inline
 #endif
   value u = move_smallest_literal_to_front (solver, values, assigned, false,
                                             0, size, lits);
-  if (size > 2)
-    move_smallest_literal_to_front (solver, values, assigned, (u >= 0), 1,
-                                    size, lits);
+  if (size > 2) {
+    value v = move_smallest_literal_to_front (solver, values, assigned,
+                                              (u >= 0), 1, size, lits);
+    if (u > 0 && v < 0) {
+      const unsigned lit0 = lits[0], lit1 = lits[1];
+      const unsigned idx0 = IDX (lit0), idx1 = IDX (lit1);
+      const struct assigned *a0 = assigned + idx0, *a1 = assigned + idx1;
+      const unsigned level0 = a0->level, level1 = a1->level;
+      if (level0 > level1) {
+        unsigned max_trail = a1->trail, pos = 1;
+        for (unsigned i = 2; i != size; i++) {
+          const unsigned lit = lits[i], idx = IDX(lit);
+          assert (values[lit] < 0);
+          const struct assigned *a = assigned + idx;
+          const unsigned trail = a->trail;
+          if (max_trail < trail) {
+            max_trail = trail;
+            pos = i;
+          }
+        }
+        if (pos > 1) {
+          const unsigned lit = lits[pos];
+          assert (lit != lit1);
+          lits[pos] = lit1;
+          lits[1] = lit;
+          LOG ("new second watched literal %s from %u swapped with %s "
+               "(to maintain extended elevation watch invariant)",
+               LOGLIT (lit), pos, LOGLIT (lit1));
+        }
+      }
+    }
+  }
 }
