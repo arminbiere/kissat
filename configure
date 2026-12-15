@@ -537,9 +537,6 @@ then
   [ $debug = yes ] && \
     die "can not combine '--embedded' and '-g'"   \
         "(the latter implies the former)"
-  [ $logging = yes ] && \
-    die "can not combine '--embedded' and '-l'"   \
-        "(the former implies the latter)"
 elif [ $check = no -a $debug = no -a $logging = no ]
 then
   die "can not use '--no-embedded' without '-c', '-g', nor '-l'"
