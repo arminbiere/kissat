@@ -1,3 +1,18 @@
+Version 4.0.5
+-------------
+
+  - sorting literals during garbage collection (triggered for instance by
+    unlearning/reduce) needs to adhere to an extended elevate watching
+    invariant (usually only needed in an incremental setting) if there are
+    out-of-order literals on the trail; otherwise in very rare cases the
+    solver might miss propagations; we do have an example where with the
+    previous version without this fix Kissat claimed satisfiability on an
+    unsatisfiable formula due to this issue (we could not regenerate
+    this issue through extensive fuzzing though but it is real)
+
+  - more eagerly delaying next vivification if unsuccessful
+    (new option `bumpvivifyirrdelay` set to force delays)
+
 Version 4.0.4
 -------------
 

@@ -1451,7 +1451,11 @@ void kissat_vivify (kissat *solver) {
         !TERMINATED (vivify_terminated_5)) {
       limit += (total * irr_budget) / sum;
       vivify_irredundant (&vivifier, limit);
-      if (kissat_average (vivifier.vivified, vivifier.tried) < 0.01)
+      unsigned bumpvivifyirrdelay = GET_OPTION (bumpvivifyirrdelay);
+      if (bumpvivifyirrdelay == 1 &&
+          kissat_average (vivifier.vivified, vivifier.tried) < 0.01)
+	bumpvivifyirrdelay = 0;
+      if (bumpvivifyirrdelay)
         BUMP_DELAY (vivifyirr);
       else
         REDUCE_DELAY (vivifyirr);
